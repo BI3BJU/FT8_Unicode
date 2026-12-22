@@ -48,7 +48,7 @@ Ft8uWindow::Ft8uWindow(const QString &dataDir, QWidget *parent, bool embedded)
   auto *root = new QVBoxLayout(this);
 
   txtInput = new QPlainTextEdit(this);
-  txtInput->setPlaceholderText(QCoreApplication::translate("Ft8uWindow", "Text to send (max 143 UTF-8 / BMP bytes)"));
+  txtInput->setPlaceholderText(QCoreApplication::translate("Ft8uWindow", "Text to send (max 143 UTF-8 bytes)"));
   txtInput->setFixedHeight(80);
 
   lblCount = new QLabel(this);
@@ -220,7 +220,6 @@ void Ft8uWindow::validate()
     for (int i = 0; i < n; ++i) {
       unsigned char c = (unsigned char)b.at(i);
       if (c == 0) { err = QCoreApplication::translate("Ft8uWindow", "Contains illegal character U+0000"); break; }
-      if (c >= 0xF0) { err = QCoreApplication::translate("Ft8uWindow", "Only BMP characters are supported"); break; }
       if (c == 0xED && i + 1 < n && ((unsigned char)b.at(i+1) & 0xE0) == 0xA0) {
         err = QCoreApplication::translate("Ft8uWindow", "Contains surrogate characters"); break;
       }

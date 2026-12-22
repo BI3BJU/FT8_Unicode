@@ -76,7 +76,8 @@ program ft8u_test
   b(3) = transfer(int(z'98', 2), b(3))
   b(4) = transfer(int(z'80', 2), b(4))
   call ft8u_pack(b, 4, frames, f2, nframes, crc, ierr)
-  call check_int('emoji -> NON_BMP', ierr, FT8U_NON_BMP)
+  call check_int('emoji -> OK', ierr, FT8U_OK)
+  call check_int('emoji frames', nframes, 1)
 
   b(1) = int(iachar('A'), 1); b(2) = int(0, 1)
   call ft8u_pack(b, 2, frames, f2, nframes, crc, ierr)
@@ -157,7 +158,7 @@ contains
       pass = pass + 1
     else
       fail = fail + 1
-      write (*, '(A,A,I6,A,I6)') 'FAIL ', name, ': got ', got, ' want ', want
+      write (*, '(A,A,A,I6,A,I6)') 'FAIL ', name, ': got ', got, ' want ', want
     end if
   end subroutine check_int
 
@@ -167,7 +168,7 @@ contains
       pass = pass + 1
     else
       fail = fail + 1
-      write (*, '(A,A,A,A,A,A)') 'FAIL ', name, ': got [', trim(got), '] want [', trim(want), ']'
+      write (*, '(A,A,A,A,A,A,A)') 'FAIL ', name, ': got [', trim(got), '] want [', trim(want), ']'
     end if
   end subroutine check_str
 

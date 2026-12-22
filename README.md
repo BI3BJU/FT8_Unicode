@@ -3,19 +3,19 @@
 
 # FT8 Unicode
 
-[![Version](https://img.shields.io/badge/VERSION-2.2.159.261216-blue?style=for-the-badge)](https://github.com/BI3BJU/FT8_Unicode)
+[![Version](https://img.shields.io/badge/VERSION-2.2.159.261222-blue?style=for-the-badge)](https://github.com/BI3BJU/FT8_Unicode)
 [![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS-0078D6?style=for-the-badge)](https://github.com/BI3BJU/FT8_Unicode)
 [![License](https://img.shields.io/badge/LICENSE-GPLv3-blue?style=for-the-badge)](https://github.com/BI3BJU/FT8_Unicode/blob/main/COPYING)
-[![Release](https://img.shields.io/badge/RELEASE-2.2.159.261216-blue?style=for-the-badge)](https://github.com/BI3BJU/FT8_Unicode/releases)
+[![Release](https://img.shields.io/badge/RELEASE-2.2.159.261222-blue?style=for-the-badge)](https://github.com/BI3BJU/FT8_Unicode/releases)
 [![Download](https://img.shields.io/badge/DOWNLOAD-WINDOWS-success?style=for-the-badge)](https://github.com/BI3BJU/FT8_Unicode/releases)
 
 ## Weak-Signal Communication Software with Unicode Long Text
 
-FT8 Unicode is Windows open-source software based on JTDX 2.2.159 (a derivative of WSJT-X). It keeps JTDX's weak-signal modes (FT8/FT4/JT65/JT9/T10/WSPR and others) and adds the **FT8 Unicode extension (i3=6)** on top of the standard FT8 physical layer: UTF-8 text is split into frames and sent over consecutive FT8 slots. A single message is limited to **143 bytes** (BMP characters only, about 47 CJK characters) and **16 frames** (about 4 minutes).
+FT8 Unicode is Windows open-source software based on JTDX 2.2.159 (a derivative of WSJT-X). It keeps JTDX's weak-signal modes (FT8/FT4/JT65/JT9/T10/WSPR and others) and adds the **FT8 Unicode extension (i3=6)** on top of the standard FT8 physical layer: UTF-8 text is split into frames and sent over consecutive FT8 slots. A single message is limited to **143 bytes** (full UTF-8, including 4-byte characters such as emoji; about 47 CJK characters) and **16 frames** (about 4 minutes).
 
 BI3BJU implemented the FT8 Unicode extension: UTF-8 validation, message framing, CRC-8 verification and cross-frame character reassembly. Standard FT8 clients treat i3=6 as an unknown type and ignore it, so normal operation is unaffected.
 
-Current version: **2.2.159.261216**
+Current version: **2.2.159.261222**
 
 Open source project: <https://github.com/BI3BJU>
 
@@ -23,7 +23,7 @@ Open source project: <https://github.com/BI3BJU>
 
 *FT8 Unicode* adds Unicode text to standard FT8 (available in FT8 mode only):
 
-- UTF-8 messages of up to 143 bytes (BMP only, 1–3-byte characters), carried in 1–16 FT8 frames;
+- UTF-8 messages of up to 143 bytes (1–4-byte characters, including emoji), carried in 1–16 FT8 frames;
 - continuation frames (f2=1) carry 9 data bytes; the tail frame (f2=0) carries 8 data bytes + 1 CRC-8 byte;
 - leading and trailing spaces are trimmed; empty text and invalid UTF-8 are rejected;
 - the receiver reassembles multi-frame messages with a 10 Hz frequency tolerance and a 4-slot gap window;
@@ -51,7 +51,7 @@ The FT8 Unicode extension uses the standard FT8 physical layer and channel codin
 ### Encoding
 
 1. Strip leading and trailing spaces; an empty message is rejected (`EMPTY_TEXT`).
-2. UTF-8 encode, strictly BMP (1–3-byte characters; 4-byte characters, the surrogate range and U+0000 are rejected).
+2. UTF-8 encode (1–4-byte characters; the surrogate range and U+0000 are rejected).
 3. `L ≤ 143` bytes; frame count `N = max(1, ceil((L + 1) / 9)) ≤ 16`.
 4. Pad on the right with `0x00` to `9N − 1` bytes.
 5. `CRC8 = CRC-8/ATM` (polynomial `0x07`, initial value `0x00`, no reflection, xorout `0x00`) over all `9N − 1` bytes.
@@ -67,7 +67,7 @@ The FT8 Unicode extension uses the standard FT8 physical layer and channel codin
 | 8 | 71 | 2 min |
 | 16 | 143 | 4 min |
 
-A BMP CJK character is about 3 bytes; ASCII is 1 byte per character.
+A CJK character is about 3 bytes, an emoji or other supplementary-plane character 4 bytes; ASCII is 1 byte per character.
 
 ### Test vectors
 
@@ -100,7 +100,6 @@ CRC check value: `CRC8("123456789") = 0xF4`.
 - No retransmission or acknowledgement; a lost intermediate frame causes misalignment, which the CRC can flag as incomplete.
 - Maximum message length is 143 bytes; longer text must be split by the application.
 - Text must not contain U+0000 (it conflicts with the `0x00` padding byte).
-- 4-byte UTF-8 (emoji, etc.) is not supported.
 - FT8 clients without this extension treat i3=6 as an unknown type and continue to work normally.
 
 ## Interoperability with the Android version
@@ -110,7 +109,7 @@ FT8 Unicode for Windows and [FT8 Unicode for Android](https://github.com/BI3BJU/
 - **Standard FT8 messages** are fully compatible and work in both directions;
 - **Unicode extension frames** (i3=6, 9 bytes per frame, CRC-8, up to 16 frames / 143 bytes) work in both directions;
 - no gateway, bridge or text conversion is needed: both programs transmit and receive the same FT8 waveform at the same audio offset;
-- verified with **Windows 2.2.159.261216** and **Android 1.1.0.261216**;
+- verified with **Windows 2.2.159.261222** and **Android 1.1.0.261222**;
 - Unicode text requires both ends to run a build that supports i3=6.
 
 ## Programs and modes

@@ -2061,8 +2061,8 @@ Error: %2 - %3</translation>
 <context>
     <name>Ft8uWindow</name>
     <message>
-        <source>Text to send (max 143 UTF-8 / BMP bytes)</source>
-        <translation>Text per enviar (màx 143 bytes UTF-8 / BMP)</translation>
+        <source>Text to send (max 143 UTF-8 bytes)</source>
+        <translation>Text per enviar (màx 143 bytes UTF-8)</translation>
     </message>
     <message>
         <source>Transmit</source>

@@ -2061,8 +2061,8 @@ Hiba: %2 - %3</translation>
 <context>
     <name>Ft8uWindow</name>
     <message>
-        <source>Text to send (max 143 UTF-8 / BMP bytes)</source>
-        <translation>Küldendő szöveg (max. 143 UTF-8 / BMP bájt)</translation>
+        <source>Text to send (max 143 UTF-8 bytes)</source>
+        <translation>Küldendő szöveg (max. 143 UTF-8 bájt)</translation>
     </message>
     <message>
         <source>Transmit</source>

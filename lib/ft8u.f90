@@ -90,7 +90,7 @@ contains
     integer, intent(in) :: n
     integer(1), intent(in) :: b(n)
     integer, intent(out) :: ierr
-    integer :: i, c, c1, c2
+    integer :: i, c, c1, c2, c3
     ierr = FT8U_OK
     i = 1
     do while (i <= n)
@@ -131,6 +131,27 @@ contains
           return
         end if
         i = i + 3
+      else if (c >= 240 .and. c <= 244) then
+        if (i + 3 > n) then
+          ierr = FT8U_NON_BMP
+          return
+        end if
+        c1 = b2i(b(i+1))
+        c2 = b2i(b(i+2))
+        c3 = b2i(b(i+3))
+        if (c1 < 128 .or. c1 > 191 .or. c2 < 128 .or. c2 > 191 .or. c3 < 128 .or. c3 > 191) then
+          ierr = FT8U_NON_BMP
+          return
+        end if
+        if (c == 240 .and. c1 < 144) then       ! overlong
+          ierr = FT8U_NON_BMP
+          return
+        end if
+        if (c == 244 .and. c1 > 143) then       ! > U+10FFFF
+          ierr = FT8U_NON_BMP
+          return
+        end if
+        i = i + 4
       else
         ierr = FT8U_NON_BMP
         return

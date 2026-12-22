@@ -2041,8 +2041,8 @@ Pogreška: %2 - %3</translation>
 <context>
     <name>Ft8uWindow</name>
     <message>
-        <source>Text to send (max 143 UTF-8 / BMP bytes)</source>
-        <translation>Tekst za slanje (najviše 143 UTF-8 / BMP bajta)</translation>
+        <source>Text to send (max 143 UTF-8 bytes)</source>
+        <translation>Tekst za slanje (najviše 143 UTF-8 bajta)</translation>
     </message>
     <message>
         <source>Transmit</source>
